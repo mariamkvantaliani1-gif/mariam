@@ -183,11 +183,13 @@ export default function App() {
               </span>
               <div
                 aria-hidden="true"
-                className="h-1.5 w-28 overflow-hidden rounded-full bg-slate-800"
+                className="relative h-1.5 w-28 overflow-hidden rounded-full bg-slate-800"
               >
                 <div
-                  className="h-full bg-cyan-400 transition-transform duration-200 origin-left"
-                  style={{ transform: `scaleX(${progressPercent / 100})` }}
+                  className={`h-full w-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-300 transition-[clip-path] duration-300 ease-out ${
+                    completedRequiredCount > 0 ? 'progress-bar-active' : ''
+                  }`}
+                  style={{ clipPath: `inset(0 ${100 - progressPercent}% 0 0)` }}
                 />
               </div>
             </div>
@@ -206,11 +208,13 @@ export default function App() {
         {!submittedSnapshot ? (
           <div
             aria-hidden="true"
-            className="h-[2px] w-full bg-slate-900 sm:hidden"
+            className="relative h-[2px] w-full overflow-hidden bg-slate-900 sm:hidden"
           >
             <div
-              className="h-full bg-cyan-400 transition-transform duration-200 origin-left"
-              style={{ transform: `scaleX(${progressPercent / 100})` }}
+              className={`h-full w-full bg-gradient-to-r from-cyan-500 to-cyan-300 transition-[clip-path] duration-300 ease-out ${
+                completedRequiredCount > 0 ? 'progress-bar-active' : ''
+              }`}
+              style={{ clipPath: `inset(0 ${100 - progressPercent}% 0 0)` }}
             />
           </div>
         ) : null}

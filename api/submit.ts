@@ -245,17 +245,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     return;
   }
 
+  const envAppsScriptUrl = process.env.APPS_SCRIPT_URL?.trim() || '';
   const appsScriptUrl =
-    process.env.APPS_SCRIPT_URL?.trim() || DEFAULT_APPS_SCRIPT_URL;
-  const appsScriptSecret = process.env.APPS_SCRIPT_SECRET ?? '';
-
-  if (!isAllowedUpstreamUrl(appsScriptUrl)) {
-    res.status(500).json({
-      ok: false,
-      error: 'სერვერის კონფიგურაციის შეცდომა. გთხოვთ, სცადოთ მოგვიანებით.',
-    });
-    return;
-  }
+    envAppsScriptUrl && isAllowedUpstreamUrl(envAppsScriptUrl)
+      ? envAppsScriptUrl
+      : DEFAULT_APPS_SCRIPT_URL;
 
   try {
     const upstreamResponse = await fetch(appsScriptUrl, {
@@ -264,10 +258,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        ...validation.data,
-        secret: appsScriptSecret,
-      }),
+      body: JSON.stringify(validation.data),
       signal: AbortSignal.timeout(15000),
     });
 

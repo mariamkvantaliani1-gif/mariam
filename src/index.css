@@ -33,3 +33,59 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes progress-shine {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes progress-glow {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.progress-bar-active {
+  position: relative;
+  overflow: hidden;
+  animation: progress-glow 2.6s ease-in-out infinite;
+}
+
+.progress-bar-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: progress-shine 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar-active,
+  .progress-bar-active::after {
+    animation: none;
+  }
+}
+
