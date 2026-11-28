@@ -1,0 +1,6 @@
+{
+  "name": "Exoplanet Explorer — კვლევა",
+  "description": "კვლევა კოსმოსისა და ეგზოპლანეტების შესახებ ქართულენოვანი ციფრული პლატფორმის შესაქმნელად.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
